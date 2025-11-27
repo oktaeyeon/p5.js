@@ -1,0 +1,75 @@
+let armAngle = 0
+let eyeOffset = 6
+
+function setup() {
+  createCanvas(600, 400)
+  frameRate(30)
+}
+
+function draw() {
+  background(236, 242, 248)
+  noStroke()
+  fill(214, 223, 232); rect(0, 280, 600, 120)
+  fill(200); rect(0, 260, 600, 14)
+  fill(80); rect(0, 274, 600, 12)
+  fill(220); rect(80, 70, 200, 12, 6)
+  drawBottle(110, 70, 18, "#79C6FF")
+  drawBottle(150, 70, 18, "#FFA96B")
+  drawBottle(190, 70, 18, "#8BE28A")
+  fill(255); rect(450, 60, 90, 60, 8)
+  fill(40)
+  rect(458, 70, 74, 8, 3)
+  rect(458, 86, 74, 8, 3)
+  rect(458, 102, 74, 8, 3)
+  fill(0); ellipse(300, 170, 160, 160); rect(220, 170, 160, 60, 60)
+  fill(255, 224, 189); ellipse(300, 210, 130, 160)
+  let leftEye = createVector(265, 200)
+  let rightEye = createVector(335, 200)
+  let dirL = createVector(mouseX - leftEye.x, mouseY - leftEye.y)
+  let dirR = createVector(mouseX - rightEye.x, mouseY - rightEye.y)
+  dirL.limit(eyeOffset)
+  dirR.limit(eyeOffset)
+  fill(255); stroke(0); strokeWeight(1)
+  ellipse(leftEye.x, leftEye.y, 28, 18)
+  ellipse(rightEye.x, rightEye.y, 28, 18)
+  noStroke(); fill(30)
+  ellipse(leftEye.x + dirL.x, leftEye.y + dirL.y, 10, 10)
+  ellipse(rightEye.x + dirR.x, rightEye.y + dirR.y, 10, 10)
+  noFill(); stroke(0); strokeWeight(3)
+  ellipse(leftEye.x, leftEye.y, 45, 30)
+  ellipse(rightEye.x, rightEye.y, 45, 30)
+  line(290, 200, 310, 200)
+  stroke(120); strokeWeight(1.5); line(300, 210, 300, 228)
+  stroke(150, 0, 0); noFill(); arc(300, 245, 40, 15, 0, PI)
+  noStroke(); fill(255, 224, 189)
+  ellipse(220, 210, 22, 35); ellipse(380, 210, 22, 35)
+  rect(275, 270, 50, 40)
+  fill(250); rect(220, 310, 160, 120, 20)
+  fill(235); rect(290, 310, 20, 120)
+  push()
+  translate(360, 310)
+  rotate(armAngle)
+  fill(250); rect(-10, 0, 20, 60, 10)
+  fill(100,150,255); ellipse(0, 60, 30, 20)
+  pop()
+  noStroke(); fill(0, 40); ellipse(300, 368, 210, 18)
+}
+
+function keyPressed() {
+  if (keyCode === UP_ARROW) armAngle = constrain(armAngle - 0.05, -0.6, 0.3)
+  if (keyCode === DOWN_ARROW) armAngle = constrain(armAngle + 0.05, -0.6, 0.3)
+  if (key === 'g' || key === 'G') saveGif('lab', 10)
+}
+
+function drawBottle(x, y, w, col) {
+  push()
+  translate(x, y)
+  noStroke()
+  fill(230)
+  rect(-w/2, -24, w, 24, 3)
+  fill(col)
+  rect(-w/2 + 2, -22, w - 4, 20, 2)
+  fill(80)
+  rect(-w/2 + 4, -30, w - 8, 6, 2)
+  pop()
+}
